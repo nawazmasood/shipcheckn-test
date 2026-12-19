@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+  <!-- Deliberately incomplete SEO metadata in broken mode; JS adds it in fixed mode. -->
+  <meta name="description" content="">
+  <meta property="og:title" content="">
+  <meta property="og:description" content="">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="">
+  <style>
+    :root { --ink:#172033; --muted:#64748b; --brand:#2563eb; --pale:#eff6ff; --line:#e2e8f0; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif; color:var(--ink); background:#fff; }
+    .topbar { background:#10213d; color:#dbeafe; font-size:13px; padding:9px 5vw; text-align:center; }
+    header { display:flex; align-items:center; justify-content:space-between; gap:24px; padding:22px 7vw; border-bottom:1px solid var(--line); }
+    .logo { font-weight:850; letter-spacing:-.7px; font-size:22px; color:#12213b; text-decoration:none; }
+    .logo span { color:var(--brand); }
+    nav { display:flex; align-items:center; gap:27px; }
+    nav a { color:#475569; text-decoration:none; font-size:14px; font-weight:600; }
+    .nav-cta,.primary { background:var(--brand); color:#fff; border:0; border-radius:9px; padding:12px 18px; font-weight:700; text-decoration:none; display:inline-block; cursor:pointer; }
+    .hero { padding:76px 7vw 70px; background:linear-gradient(115deg,#f8fbff 0%,#eff6ff 55%,#fff 100%); display:grid; grid-template-columns:1.05fr .95fr; gap:54px; align-items:center; }
+    .eyebrow { color:var(--brand); text-transform:uppercase; letter-spacing:1.6px; font-size:12px; font-weight:800; }
+    h1 { font-size:clamp(38px,5vw,62px); line-height:1.05; letter-spacing:-2.5px; margin:17px 0 20px; max-width:650px; }
+    .hero p { color:#526078; font-size:17px; line-height:1.75; max-width:570px; }
+    .hero-actions { display:flex; gap:14px; align-items:center; margin-top:28px; }
+    .secondary { padding:12px 18px; color:#1e3a8a; text-decoration:none; font-weight:700; }
+    .hero-art { background:#dbeafe; border-radius:24px; padding:15px; box-shadow:0 24px 60px #1e40af20; }
+    .hero-art img { display:block; width:100%; height:340px; object-fit:cover; border-radius:16px; background:#bfdbfe; }
+    .trust { display:flex; gap:30px; flex-wrap:wrap; padding:24px 7vw; border-bottom:1px solid var(--line); color:#64748b; font-size:13px; }
+    .trust strong { color:#1e293b; }
+    section.content { padding:72px 7vw; }
+    .section-head { max-width:650px; margin:0 auto 38px; text-align:center; }
+    h2 { font-size:35px; letter-spacing:-1.2px; margin:12px 0; }
+    .section-head p,.card p { color:var(--muted); line-height:1.7; }
+    .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+    .card { border:1px solid var(--line); border-radius:16px; padding:25px; background:#fff; }
+    .card .icon { width:43px; height:43px; border-radius:12px; background:var(--pale); display:grid; place-items:center; color:var(--brand); font-size:21px; }
+    .card h3 { margin:18px 0 8px; }
+    .wide-cta { margin:0 7vw 72px; border-radius:22px; padding:42px; background:#10213d; color:white; display:flex; justify-content:space-between; align-items:center; gap:25px; }
+    .wide-cta p { color:#cbd5e1; margin-bottom:0; }
+    footer { padding:27px 7vw; color:#64748b; border-top:1px solid var(--line); font-size:13px; display:flex; justify-content:space-between; gap:15px; }
+    /* Intentional mobile defect: fixed minimum width creates horizontal overflow. */
+    body.broken .hero { min-width:900px; }
+    body.broken .cards { min-width:900px; }
+    body.fixed .hero { min-width:0; }
+    body.fixed .cards { min-width:0; }
+    .demo-dock { position:fixed; right:18px; bottom:18px; z-index:10; display:flex; gap:10px; align-items:center; background:#fff; border:1px solid #dbe3ef; box-shadow:0 12px 35px #0f172a22; padding:10px; border-radius:14px; }
+    .demo-dock small { color:#64748b; padding:0 5px; }
+    .demo-dock button { border:0; border-radius:9px; padding:11px 14px; font-weight:750; cursor:pointer; }
+    #modeButton { background:#0f172a; color:#fff; }
+    #resetButton { background:#f1f5f9; color:#334155; }
+    .status { font-size:12px; font-weight:800; color:#b45309; }
+    body.fixed .status { color:#15803d; }
+    /* Fixed-mode accessible focus indicator. */
+    body.fixed a:focus-visible, body.fixed button:focus-visible { outline:3px solid #f59e0b; outline-offset:3px; }
+    body.broken #emptyAction::after { content:"Let’s talk"; }
+    @media (max-width:760px) {
+      header { padding:17px 5vw; flex-wrap:wrap; }
+      nav { width:100%; justify-content:space-between; gap:10px; }
+      .hero { grid-template-columns:1fr; padding:52px 6vw; gap:30px; }
+      .hero-art img { height:240px; }
+      .trust { padding:20px 6vw; gap:14px 22px; }
+      section.content { padding:54px 6vw; }
+      .cards { grid-template-columns:1fr; }
+      .wide-cta { margin:0 6vw 55px; padding:28px; flex-direction:column; align-items:flex-start; }
+      footer { padding:24px 6vw 90px; flex-direction:column; }
+      .demo-dock { left:10px; right:10px; bottom:10px; justify-content:space-between; }
+    }
+  </style>
+</head>
+<body class="broken">
+  <div class="topbar">A better workspace starts with a better plan. &nbsp; <strong>Explore Northstar →</strong></div>
+  <header>
+    <a class="logo" href="index.html">north<span>star</span>.</a>
+    <nav aria-label="Main navigation">
+      <a href="#solutions">Solutions</a>
+      <a href="#about">About</a>
+      <a id="resourceLink" href="/this-page-does-not-exist">Resources</a>
+      <a class="nav-cta" href="#contact">Book a call</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="about">
+      <div>
+        <div class="eyebrow">Work better, together</div>
+        <h1>Make room for your team's next big idea.</h1>
+        <p>Northstar helps ambitious teams bring their projects, people, and plans into one clear workspace. Spend less time chasing updates and more time making meaningful progress.</p>
+        <div class="hero-actions">
+          <a class="primary" href="#contact">Get started</a>
+          <a class="secondary" href="#solutions">See how it works</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <!-- Broken image URL and missing alt are intentional test findings. -->
+        <img src="/assets/northstar-team-photo-missing.jpg">
+      </div>
+    </section>
+
+    <div class="trust"><span><strong>2,400+</strong> teams supported</span><span><strong>18</strong> countries</span><span><strong>4.9/5</strong> customer rating</span><span>Built for focused work</span></div>
+
+    <section class="content" id="solutions">
+      <div class="section-head">
+        <div class="eyebrow">A clearer way forward</div>
+        <h2>Everything moving in the same direction.</h2>
+        <p>Bring your team's everyday work together with simple tools that keep priorities visible and progress easy to understand.</p>
+      </div>
+      <div class="cards">
+        <article class="card"><div class="icon" aria-hidden="true">✦</div><h3>Plan with clarity</h3><p>Turn big goals into practical next steps. Keep ownership and deadlines clear for everyone.</p></article>
+        <article class="card"><div class="icon" aria-hidden="true">⌁</div><h3>Work in sync</h3><p>Give conversations and project updates a shared home, so important details don't get lost.</p></article>
+        <article class="card"><div class="icon" aria-hidden="true">↗</div><h3>See real progress</h3><p>Understand what's moving, what's blocked, and where your team can make its next impact.</p></article>
+      </div>
+    </section>
+
+    <section class="wide-cta" id="contact">
+      <div><div class="eyebrow" style="color:#93c5fd">Your next chapter</div><h2>Make great work happen.</h2><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. TODO: replace with final customer proof.</p></div>
+      <!-- Empty accessible name is intentional in broken mode. -->
+      <button class="primary" id="emptyAction" aria-label=""></button>
+    </section>
+  </main>
+
+  <footer><span>© 2026 Northstar Workspace</span><span>Thoughtful tools for ambitious teams.</span></footer>
+
+  <aside class="demo-dock" aria-label="Demo controls">
+    <div><div class="status" id="modeStatus">● BROKEN DEMO</div><small id="modeHint">Issues are intentionally enabled</small></div>
+    <button id="resetButton" type="button">Reset</button>
+    <button id="modeButton" type="button">Apply fixes →</button>
+  </aside>
+
+  <script>
+    // The query parameter makes both states reproducible at the same page path:
+    // /index.html?mode=broken and /index.html?mode=fixed
+    const params = new URLSearchParams(location.search);
+    const fixed = params.get('mode') === 'fixed';
+    const brokenImage = '/assets/northstar-team-photo-missing.jpg';
+    const workingImage = 'https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1200&q=85';
+
+    function applyMode(isFixed) {
+      document.body.classList.toggle('fixed', isFixed);
+      document.body.classList.toggle('broken', !isFixed);
+      const status = document.getElementById('modeStatus');
+      const hint = document.getElementById('modeHint');
+      const action = document.getElementById('modeButton');
+      const heroImage = document.querySelector('.hero-art img');
+      const emptyAction = document.getElementById('emptyAction');
+
+      if (isFixed) {
+        document.title = 'Northstar Workspace | Make Great Work Happen';
+        document.querySelector('meta[name="description"]').content = 'Northstar brings projects, people and plans into one clear workspace for ambitious teams.';
+        document.querySelector('meta[property="og:title"]').content = document.title;
+        document.querySelector('meta[property="og:description"]').content = 'A clearer workspace for teams to plan, collaborate and make progress.';
+        document.querySelector('link[rel="canonical"]').href = location.origin + location.pathname;
+        heroImage.src = workingImage;
+        heroImage.alt = 'Colleagues collaborating around a table in a bright workspace';
+        document.getElementById('resourceLink').href = '#solutions';
+        document.querySelector('.wide-cta p').textContent = 'Bring your people and priorities together, and make your next great idea happen.';
+        emptyAction.setAttribute('aria-label', 'Contact the Northstar team');
+        emptyAction.textContent = 'Let’s talk';
+        status.textContent = '● FIXED DEMO';
+        hint.textContent = 'Demo defects have been corrected';
+        action.textContent = 'Show broken version ↺';
+      } else {
+        document.title = '';
+        document.querySelector('meta[name="description"]').content = '';
+        document.querySelector('meta[property="og:title"]').content = '';
+        document.querySelector('meta[property="og:description"]').content = '';
+        document.querySelector('link[rel="canonical"]').href = '';
+        heroImage.src = brokenImage;
+        heroImage.removeAttribute('alt');
+        document.getElementById('resourceLink').href = '/this-page-does-not-exist';
+        document.querySelector('.wide-cta p').textContent = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. TODO: replace with final customer proof.';
+        emptyAction.setAttribute('aria-label', '');
+        emptyAction.textContent = '';
+        status.textContent = '● BROKEN DEMO';
+        hint.textContent = 'Issues are intentionally enabled';
+        action.textContent = 'Apply fixes →';
+      }
+    }
+
+    applyMode(fixed);
+    document.getElementById('modeButton').addEventListener('click', () => {
+      const next = params.get('mode') === 'fixed' ? 'broken' : 'fixed';
+      location.search = '?mode=' + next;
+    });
+    document.getElementById('resetButton').addEventListener('click', () => {
+      location.search = '?mode=broken';
+    });
+  </script>
+</body>
+</html>
