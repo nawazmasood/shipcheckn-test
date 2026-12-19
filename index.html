@@ -56,7 +56,6 @@
     body.fixed .status { color:#15803d; }
     /* Fixed-mode accessible focus indicator. */
     body.fixed a:focus-visible, body.fixed button:focus-visible { outline:3px solid #f59e0b; outline-offset:3px; }
-    body.broken #emptyAction::after { content:"Let’s talk"; }
     @media (max-width:760px) {
       header { padding:17px 5vw; flex-wrap:wrap; }
       nav { width:100%; justify-content:space-between; gap:10px; }
@@ -117,8 +116,7 @@
 
     <section class="wide-cta" id="contact">
       <div><div class="eyebrow" style="color:#93c5fd">Your next chapter</div><h2>Make great work happen.</h2><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. TODO: replace with final customer proof.</p></div>
-      <!-- Empty accessible name is intentional in broken mode. -->
-      <button class="primary" id="emptyAction" aria-label=""></button>
+      <button class="primary" id="emptyAction">Let’s talk</button>
     </section>
   </main>
 
@@ -172,8 +170,8 @@
         heroImage.removeAttribute('alt');
         document.getElementById('resourceLink').href = '/this-page-does-not-exist';
         document.querySelector('.wide-cta p').textContent = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. TODO: replace with final customer proof.';
-        emptyAction.setAttribute('aria-label', '');
-        emptyAction.textContent = '';
+        emptyAction.removeAttribute('aria-label');
+        emptyAction.textContent = 'Let’s talk';
         status.textContent = '● BROKEN DEMO';
         hint.textContent = 'Issues are intentionally enabled';
         action.textContent = 'Apply fixes →';
